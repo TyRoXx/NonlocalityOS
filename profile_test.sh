@@ -8,7 +8,6 @@ export RUSTC_WRAPPER=sccache
 
 cargo install --version 0.13.1 --locked samply || exit 1
 
-# just compiling first so that the compiler won't be profiled
-cargo test --no-run -- "$TEST" || exit 1
-
-samply record cargo test -- "$TEST" || exit 1
+# Compile first so that compilation is not profiled.
+cargo test --profile samply --no-run -- "$TEST" || exit 1
+samply record cargo test --profile samply -- "$TEST" || exit 1

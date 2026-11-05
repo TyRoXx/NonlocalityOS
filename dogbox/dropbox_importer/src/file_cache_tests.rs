@@ -4,7 +4,7 @@ use crate::file_cache::{
 };
 use astraea::{
     in_memory_storage::InMemoryTreeStorage,
-    storage::{StoreError, StoreTree, StrongReference, UpdateRoot},
+    storage::{LoadError, LoadRoot, StoreError, StoreTree, StrongReference, UpdateRoot},
     tree::{BlobDigest, HashedTree, Tree, TreeBlob, TreeChildren},
 };
 use async_trait::async_trait;
@@ -223,6 +223,17 @@ impl UpdateRoot for UpdateRootOnce {
     }
 }
 
+#[async_trait]
+impl LoadRoot for UpdateRootOnce {
+    async fn load_root(
+        &self,
+        name: &str,
+    ) -> std::result::Result<Option<StrongReference>, LoadError> {
+        assert_eq!(name, "test_root");
+        Ok(self.current_value().await)
+    }
+}
+
 struct UpdateRootMultipleTimes {
     current_value: tokio::sync::Mutex<Option<StrongReference>>,
 }
@@ -259,11 +270,23 @@ impl UpdateRoot for UpdateRootMultipleTimes {
     }
 }
 
+#[async_trait]
+impl LoadRoot for UpdateRootMultipleTimes {
+    async fn load_root(
+        &self,
+        name: &str,
+    ) -> std::result::Result<Option<StrongReference>, LoadError> {
+        assert_eq!(name, "test_root");
+        Ok(self.current_value().await)
+    }
+}
+
 #[test_log::test(tokio::test)]
 async fn test_persistent_save_and_load_non_empty() {
     let storage = InMemoryTreeStorage::empty();
     let update_root = UpdateRootOnce::new();
     let chunk_size = DEFAULT_CHUNK_SIZE;
+    let root_name = "test_root";
     let original_cache = PersistentFileCacheMap::new(
         FileCacheMap::new(
             sorted_tree::prolly_tree_editable_node::EditableNode::new(),
@@ -272,7 +295,7 @@ async fn test_persistent_save_and_load_non_empty() {
         ),
         &storage,
         &update_root,
-        "test_root".to_string(),
+        root_name.to_string(),
     );
     let reference = storage
         .store_tree(&HashedTree::from(Arc::new(Tree::new(
@@ -317,14 +340,16 @@ async fn test_persistent_save_and_load_non_empty() {
         ))
         .unwrap()
     );
-    let cache_loaded = PersistentFileCacheMap::new(
-        FileCacheMap::load(&cache_saved_reference, &storage, chunk_size)
-            .await
-            .unwrap(),
+    let cache_loaded = PersistentFileCacheMap::load_or_create(
+        &storage,
         &storage,
         &update_root,
-        "test_root".to_string(),
-    );
+        &update_root,
+        root_name.to_string(),
+        chunk_size,
+    )
+    .await
+    .unwrap();
     assert_eq!(1, cache_loaded.number_of_entries().await.unwrap());
     // the entry should still exist
     {
@@ -349,6 +374,7 @@ async fn test_persistent_file_cache_require_same_chunk_multiple_times() {
     let storage = InMemoryTreeStorage::empty();
     let update_root = UpdateRootOnce::new();
     let chunk_size = DEFAULT_CHUNK_SIZE;
+    let root_name = "test_root";
     let original_cache = PersistentFileCacheMap::new(
         FileCacheMap::new(
             sorted_tree::prolly_tree_editable_node::EditableNode::new(),
@@ -357,7 +383,7 @@ async fn test_persistent_file_cache_require_same_chunk_multiple_times() {
         ),
         &storage,
         &update_root,
-        "test_root".to_string(),
+        root_name.to_string(),
     );
     let reference = storage
         .store_tree(&HashedTree::from(Arc::new(Tree::new(
@@ -415,14 +441,16 @@ async fn test_persistent_file_cache_require_same_chunk_multiple_times() {
         ))
         .unwrap()
     );
-    let cache_loaded = PersistentFileCacheMap::new(
-        FileCacheMap::load(&cache_saved_reference, &storage, chunk_size)
-            .await
-            .unwrap(),
+    let cache_loaded = PersistentFileCacheMap::load_or_create(
+        &storage,
         &storage,
         &update_root,
-        "test_root".to_string(),
-    );
+        &update_root,
+        root_name.to_string(),
+        chunk_size,
+    )
+    .await
+    .unwrap();
     assert_eq!(1, cache_loaded.number_of_entries().await.unwrap());
     {
         let report = cache_loaded
@@ -445,6 +473,7 @@ async fn test_persistent_save_multiple_entries() {
     let storage = InMemoryTreeStorage::empty();
     let update_root = UpdateRootMultipleTimes::new();
     let chunk_size = DEFAULT_CHUNK_SIZE;
+    let root_name = "test_root";
     let original_cache = PersistentFileCacheMap::new(
         FileCacheMap::new(
             sorted_tree::prolly_tree_editable_node::EditableNode::new(),
@@ -453,7 +482,7 @@ async fn test_persistent_save_multiple_entries() {
         ),
         &storage,
         &update_root,
-        "test_root".to_string(),
+        root_name.to_string(),
     );
     fn make_chunk_cache_key(index: u32) -> Sha256ChunkCacheKey {
         Sha256ChunkCacheKey::new([0u8; 32], index)
@@ -512,14 +541,16 @@ async fn test_persistent_save_multiple_entries() {
         ))
         .unwrap()
     );
-    let cache_loaded = PersistentFileCacheMap::new(
-        FileCacheMap::load(&cache_saved_reference, &storage, chunk_size)
-            .await
-            .unwrap(),
+    let cache_loaded = PersistentFileCacheMap::load_or_create(
+        &storage,
         &storage,
         &update_root,
-        "test_root".to_string(),
-    );
+        &update_root,
+        root_name.to_string(),
+        chunk_size,
+    )
+    .await
+    .unwrap();
     assert_eq!(
         number_of_entries as u64,
         cache_loaded.number_of_entries().await.unwrap()
