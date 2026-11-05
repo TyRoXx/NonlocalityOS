@@ -8,7 +8,6 @@ export RUSTC_WRAPPER=sccache
 
 cargo install --version 0.13.1 --locked samply || exit 1
 
-# just compiling first so that the compiler won't be profiled
-cargo bench --no-run -- "$BENCHMARKS" || exit 1
-
-samply record cargo bench -- "$BENCHMARKS" || exit 1
+# Compile first so that compilation is not profiled.
+cargo bench --profile samply --no-run -- "$BENCHMARKS" || exit 1
+samply record cargo bench --profile samply -- "$BENCHMARKS" || exit 1

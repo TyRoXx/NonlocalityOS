@@ -16,6 +16,7 @@ members=[
     "dogbox/dogbox_tree_editor",
     "dogbox/dogbox_dav_server",
     "dogbox/dropbox_importer",
+    "dogbox/import_dropbox_cli",
     "fuzz",
     "hello_llm",
     "system_tests",
@@ -37,3 +38,7 @@ debug = false
 # https://github.com/johnthagen/min-sized-rust?tab=readme-ov-file#reduce-parallel-code-generation-units-to-increase-optimization
 # 2026-02-22: commented out "codegen-units = 1" because release builds were really slow, and the default is much faster
 #codegen-units = 1
+
+[profile.samply]
+inherits = "release"
+debug = true
