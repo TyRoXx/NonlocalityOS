@@ -103,7 +103,7 @@ async fn test_dav_access() {
                 assert_eq!(None, folder.quota_used_bytes);
                 assert_eq!(None, folder.quota_available_bytes);
                 assert_eq!(
-                    "0",
+                    "\"0\"",
                     folder.tag.as_deref().expect("Folders should have a tag")
                 );
                 assert_eq!(
