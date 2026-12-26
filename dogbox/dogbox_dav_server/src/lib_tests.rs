@@ -251,24 +251,34 @@ impl dav_server::fs::DavMetaData for ETagHelper {
     fn is_dir(&self) -> bool {
         self.length.is_none()
     }
+
+    fn is_symlink(&self) -> bool {
+        false
+    }
 }
 
 fn generate_file_etag(content: &[u8], last_modified: &std::time::SystemTime) -> String {
-    ETagHelper {
-        length: Some(content.len() as u64),
-        modified: *last_modified,
-    }
-    .etag()
-    .unwrap()
+    format!(
+        "\"{}\"",
+        ETagHelper {
+            length: Some(content.len() as u64),
+            modified: *last_modified,
+        }
+        .etag()
+        .unwrap()
+    )
 }
 
 fn generate_directory_etag(last_modified: &std::time::SystemTime) -> String {
-    ETagHelper {
-        length: None,
-        modified: *last_modified,
-    }
-    .etag()
-    .unwrap()
+    format!(
+        "\"{}\"",
+        ETagHelper {
+            length: None,
+            modified: *last_modified,
+        }
+        .etag()
+        .unwrap()
+    )
 }
 
 async fn expect_file(
@@ -676,7 +686,7 @@ async fn test_list_infinity() {
     let verify_changes = move |client: Client| -> Pin<Box<dyn Future<Output = ()>>> {
         Box::pin(async move {
             assert_eq!(
-                    "reqwest_dav::Error { kind: \"Decode\", source: StatusMismatched(StatusMismatchedError { response_code: 501, expected_code: 207 }) }",
+                    "reqwest_dav::Error { kind: \"Decode\", source: StatusMismatched(StatusMismatchedError { response_code: 403, expected_code: 207 }) }",
                     format!(
                         "{:?}",
                         &client.list("/", Depth::Infinity).await.unwrap_err()

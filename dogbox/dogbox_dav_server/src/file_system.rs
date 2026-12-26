@@ -137,6 +137,10 @@ impl dav_server::fs::DavMetaData for DogBoxDirectoryMetaData {
     fn is_dir(&self) -> bool {
         true
     }
+
+    fn is_symlink(&self) -> bool {
+        false
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -162,6 +166,10 @@ impl dav_server::fs::DavMetaData for DogBoxMetaData {
             DirectoryEntryKind::File(_) => false,
         }
     }
+
+    fn is_symlink(&self) -> bool {
+        false
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -180,6 +188,10 @@ impl dav_server::fs::DavMetaData for DogBoxFileMetaData {
     }
 
     fn is_dir(&self) -> bool {
+        false
+    }
+
+    fn is_symlink(&self) -> bool {
         false
     }
 }

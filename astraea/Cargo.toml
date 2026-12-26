@@ -13,7 +13,7 @@ async-stream = "0"
 futures-util = "0"
 futures-core = "0"
 sha3 = "0"
-serde = "1"
+serde = {version = "1", features = ["derive"]}
 postcard = {version = "1", features = ["alloc"]}
 lazy_static = "1"
 tempfile = "3"
