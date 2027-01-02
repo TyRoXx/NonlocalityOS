@@ -526,7 +526,7 @@ async fn test_import_directory_entry_file_success_small() {
     assert_directory_contents(
         &open_directory,
         &BTreeMap::from([(
-            FileName::try_from("file.txt").unwrap(),
+            FileName::try_from("file.txt".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::File(content),
         )]),
     )
@@ -602,7 +602,7 @@ async fn test_import_directory_entry_file_success_large() {
     assert_directory_contents(
         &open_directory,
         &BTreeMap::from([(
-            FileName::try_from("file.txt").unwrap(),
+            FileName::try_from("file.txt".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::File(content),
         )]),
     )
@@ -794,7 +794,7 @@ async fn test_import_directory_entry_subdirectory_success() {
     assert_directory_contents(
         &open_directory,
         &BTreeMap::from([(
-            FileName::try_from("subdir").unwrap(),
+            FileName::try_from("subdir".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::Directory(BTreeMap::new()),
         )]),
     )
@@ -910,11 +910,11 @@ async fn test_import_directory_simple_success() {
         &imported_directory,
         &BTreeMap::from([
             (
-                FileName::try_from("file.txt").unwrap(),
+                FileName::try_from("file.txt".to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::File(content),
             ),
             (
-                FileName::try_from("subdir").unwrap(),
+                FileName::try_from("subdir".to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::Directory(BTreeMap::new()),
             ),
         ]),
@@ -979,22 +979,22 @@ async fn test_import_directory_recursive_success() {
         &imported_directory,
         &BTreeMap::from([
             (
-                FileName::try_from("file.txt").unwrap(),
+                FileName::try_from("file.txt".to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::File(Bytes::from(b"Hello, world!".to_vec())),
             ),
             (
-                FileName::try_from("a").unwrap(),
+                FileName::try_from("a".to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::Directory(BTreeMap::from([(
-                    FileName::try_from("b").unwrap(),
+                    FileName::try_from("b".to_string()).unwrap(),
                     ExpectedDirectoryEntryKind::Directory(BTreeMap::from([
                         (
-                            FileName::try_from("c").unwrap(),
+                            FileName::try_from("c".to_string()).unwrap(),
                             ExpectedDirectoryEntryKind::File(Bytes::from(
                                 b"Nested file content".to_vec(),
                             )),
                         ),
                         (
-                            FileName::try_from("d").unwrap(),
+                            FileName::try_from("d".to_string()).unwrap(),
                             ExpectedDirectoryEntryKind::Directory(BTreeMap::new()),
                         ),
                     ])),

@@ -488,8 +488,8 @@ impl<Key: std::cmp::Ord + Clone + Serialize, Value: Clone + NodeValue>
             current_node_size_tracker.add_entry(entry.0, &entry.1.to_content());
             current_node.insert(entry.0.clone(), entry.1.clone());
             if is_split_after_key(entry.0, current_node_size_tracker.size()) {
-                result.push(EditableLeafNode::new(current_node));
-                current_node = BTreeMap::new();
+                result.push(EditableLeafNode::new(current_node.clone()));
+                current_node.clear();
                 current_node_size_tracker = SizeTracker::new();
             }
         }
@@ -694,10 +694,10 @@ impl<
             current_node.insert(entry.0.clone(), entry.1.clone());
             if is_split_after_key(entry.0, current_node_size_tracker.size()) {
                 result.push(
-                    EditableInternalNode::create(current_node)
+                    EditableInternalNode::create(current_node.clone())
                         .expect("Must succeed because list is not empty"),
                 );
-                current_node = BTreeMap::new();
+                current_node.clear();
                 current_node_size_tracker = SizeTracker::new();
             }
         }

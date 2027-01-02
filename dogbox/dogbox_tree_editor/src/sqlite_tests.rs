@@ -1452,7 +1452,7 @@ async fn test_deleting_open_database_file() {
     {
         let directory = directory.clone();
         let thread = tokio::task::spawn_blocking(move || {
-            let file_name = FileName::try_from("test.db").unwrap();
+            let file_name = FileName::try_from("test.db".to_string()).unwrap();
             let connection = rusqlite::Connection::open_with_flags_and_vfs(
                 file_name.as_str(),
                 rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE
