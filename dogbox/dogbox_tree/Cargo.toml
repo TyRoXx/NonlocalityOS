@@ -9,12 +9,9 @@ edition = "2021"
 astraea = { path ="../../astraea" }
 sorted_tree = { path ="../../sorted_tree" }
 serde = "1"
-futures-core = "0"
-futures-util = "0"
 tokio = { version = "1", features = ["full"] }
 tokio-macros = "2"
 async-trait = "0"
-async-stream = "0"
 postcard = {version = "1", features = ["alloc"]}
 pretty_assertions = "1"
 tracing = "0"
@@ -22,3 +19,4 @@ bytes = "1"
 
 [dev-dependencies]
 test-log = {version = "0", features = ["trace", "log", "color"]}
+futures-core = "0"

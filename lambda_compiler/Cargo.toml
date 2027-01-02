@@ -13,7 +13,6 @@ lambda = { path ="../lambda" }
 serde = "1"
 postcard = {version = "1", features = ["alloc"]}
 lazy_static = "1"
-futures = "0"
 bytes = "1"
 rusqlite = {version = "0", features = ["bundled"]}
 pretty_assertions = "1"

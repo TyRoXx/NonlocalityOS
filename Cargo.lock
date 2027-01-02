@@ -163,14 +163,10 @@ dependencies = [
 name = "astra"
 version = "0.1.0"
 dependencies = [
- "astraea",
- "async-recursion",
  "clap",
  "dotenv",
  "nonlocality_build_utils",
  "relative-path",
- "rusqlite",
- "serde",
  "ssh2",
  "tempfile",
  "tokio",
@@ -182,17 +178,11 @@ dependencies = [
 name = "astraea"
 version = "0.1.0"
 dependencies = [
- "async-scoped",
- "async-stream",
  "async-trait",
  "bytes",
  "cached",
  "criterion",
- "futures-core",
- "futures-util",
  "hex",
- "hippeus_parser_generator",
- "lazy_static",
  "lz4_flex",
  "postcard",
  "pretty_assertions",
@@ -204,7 +194,6 @@ dependencies = [
  "tempfile",
  "test-log",
  "tokio",
- "tokio-stream",
  "tracing",
 ]
 
@@ -216,7 +205,6 @@ dependencies = [
  "clap",
  "pretty_assertions",
  "rusqlite",
- "test-log",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -238,28 +226,6 @@ name = "async-once-cell"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4288f83726785267c6f2ef073a3d83dc3f9b81464e9f99898240cced85fce35a"
-
-[[package]]
-name = "async-recursion"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "async-scoped"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4042078ea593edffc452eef14e99fdb2b120caa4ad9618bcdeabc4a023b98740"
-dependencies = [
- "futures",
- "pin-project",
- "tokio",
-]
 
 [[package]]
 name = "async-stream"
@@ -1268,7 +1234,6 @@ dependencies = [
  "test-log",
  "tokio",
  "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]
@@ -1276,11 +1241,9 @@ name = "dogbox_tree"
 version = "0.1.0"
 dependencies = [
  "astraea",
- "async-stream",
  "async-trait",
  "bytes",
  "futures-core",
- "futures-util",
  "postcard",
  "pretty_assertions",
  "serde",
@@ -2436,7 +2399,6 @@ dependencies = [
  "pretty_assertions",
  "rusqlite",
  "sorted_tree",
- "test-log",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -2781,11 +2743,6 @@ dependencies = [
  "astraea",
  "async-trait",
  "bytes",
- "dogbox_tree",
- "dogbox_tree_editor",
- "futures",
- "hippeus_parser_generator",
- "lazy_static",
  "postcard",
  "pretty_assertions",
  "rusqlite",
@@ -2802,7 +2759,6 @@ dependencies = [
  "arbitrary",
  "astraea",
  "bytes",
- "futures",
  "hippeus_parser_generator",
  "lambda",
  "lazy_static",
@@ -3495,7 +3451,6 @@ dependencies = [
  "chrono",
  "clap",
  "dogbox_dav_server",
- "lambda",
  "pretty_assertions",
  "rusqlite",
  "tempfile",
@@ -5274,7 +5229,6 @@ dependencies = [
  "pretty_assertions",
  "rand 0.8.8",
  "sorted_tree",
- "test-log",
  "tokio",
  "tracing",
  "tracing-subscriber",

@@ -17,5 +17,4 @@ dropbox-sdk = {version = "0", features = ["async_routes", "default_async_client"
 rusqlite = {version = "0", features = ["bundled"]}
 
 [dev-dependencies]
-test-log = {version = "0", features = ["trace", "log", "color"]}
 pretty_assertions = "1"
