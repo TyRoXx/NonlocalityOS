@@ -6,23 +6,15 @@ edition = "2021"
 [lib]
 
 [dependencies]
-hippeus_parser_generator = { path ="../hippeus_parser_generator" }
 tokio = {version = "1", features = ["rt-multi-thread", "macros", "time", "sync"]}
-tokio-stream = "0"
-async-stream = "0"
-futures-util = "0"
-futures-core = "0"
 sha3 = "0"
 serde = {version = "1", features = ["derive"]}
 postcard = {version = "1", features = ["alloc"]}
-lazy_static = "1"
-tempfile = "3"
 hex = "0"
 tracing = "0"
 bytes = "1"
 cached = "0"
 async-trait = "0"
-async-scoped = {version = "0", features = ["use-tokio"]}
 rusqlite = {version = "0", features = ["bundled"]}
 pretty_assertions = "1"
 lz4_flex = "0"
@@ -32,6 +24,7 @@ rand = { version = "0", features = [ "small_rng", "min_const_gen" ]}
 test-log = {version = "0", features = ["trace", "log", "color"]}
 shake = "0"
 criterion = { version = "0.8", features = ["html_reports"] }
+tempfile = "3"
 
 [[bench]]
 name = "storage_benchmarks"

@@ -7,7 +7,6 @@ edition = "2021"
 
 [dependencies]
 astraea = { path ="../astraea" }
-lambda = { path ="../lambda" }
 dogbox_dav_server = { path ="../dogbox/dogbox_dav_server" }
 tokio = {version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "process"]}
 tracing = "0"

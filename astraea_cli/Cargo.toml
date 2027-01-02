@@ -15,4 +15,3 @@ pretty_assertions = "1"
 clap = { version = "4", features = ["derive"] }
 
 [dev-dependencies]
-test-log = {version = "0", features = ["trace", "log", "color"]}

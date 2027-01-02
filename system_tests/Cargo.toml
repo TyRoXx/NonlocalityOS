@@ -22,4 +22,3 @@ futures = "0"
 rand = { version = "0", features = [ "small_rng", "min_const_gen" ]}
 
 [dev-dependencies]
-test-log = {version = "0", features = ["trace", "log", "color"]}
