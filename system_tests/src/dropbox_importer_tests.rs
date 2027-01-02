@@ -231,7 +231,7 @@ async fn verify_illegal_character_handling(
     dropbox_test_directory: &str,
 ) {
     let expected_entries = BTreeMap::from([(
-        FileName::try_from("1.txt").unwrap(),
+        FileName::try_from("1.txt".to_string()).unwrap(),
         ExpectedDirectoryEntryKind::File(Bytes::from("Hello, world!")),
     )]);
     verify_import(
@@ -320,7 +320,7 @@ pub async fn test_dropbox_importer(
         &dropbox_client,
         dropbox_test_directory,
         BTreeMap::from([(
-            FileName::try_from("sub").unwrap(),
+            FileName::try_from("sub".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::Directory(BTreeMap::new()),
         )]),
         &BlobDigest::parse_hex_string(concat!(
@@ -337,7 +337,7 @@ pub async fn test_dropbox_importer(
         &dropbox_client,
         dropbox_test_directory,
         BTreeMap::from([(
-            FileName::try_from("1.txt").unwrap(),
+            FileName::try_from("1.txt".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::File(random_bytes(
                 // Let's test a file that's larger than one tree blob.
                 (TREE_BLOB_MAX_LENGTH * 2) + 1,
@@ -357,7 +357,7 @@ pub async fn test_dropbox_importer(
         &dropbox_client,
         dropbox_test_directory,
         BTreeMap::from([(
-            FileName::try_from("1.txt").unwrap(),
+            FileName::try_from("1.txt".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::File(random_bytes((SMALLER_CHUNK_SIZE as usize * 2) + 1)),
         )]),
         &BlobDigest::parse_hex_string(concat!(
@@ -374,9 +374,9 @@ pub async fn test_dropbox_importer(
         &dropbox_client,
         dropbox_test_directory,
         BTreeMap::from([(
-            FileName::try_from("sub").unwrap(),
+            FileName::try_from("sub".to_string()).unwrap(),
             ExpectedDirectoryEntryKind::Directory(BTreeMap::from([(
-                FileName::try_from("1.txt").unwrap(),
+                FileName::try_from("1.txt".to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::File(/*test an empty file*/ Bytes::new()),
             )])),
         )]),
@@ -395,7 +395,7 @@ pub async fn test_dropbox_importer(
         dropbox_test_directory,
         BTreeMap::from_iter((1..=5).map(|i| {
             (
-                FileName::try_from(format!("{}.txt", i)).unwrap(),
+                FileName::try_from(format!("{}.txt", i).to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::File(Bytes::from(format!("This is file number {}", i))),
             )
         })),
@@ -415,7 +415,7 @@ pub async fn test_dropbox_importer(
         dropbox_test_directory,
         BTreeMap::from_iter((1..=3).map(|i| {
             (
-                FileName::try_from(format!("{}.txt", i)).unwrap(),
+                FileName::try_from(format!("{}.txt", i).to_string()).unwrap(),
                 ExpectedDirectoryEntryKind::File(Bytes::from(
                     "This is the same content for all files",
                 )),

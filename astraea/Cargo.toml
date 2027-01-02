@@ -9,7 +9,7 @@ edition = "2021"
 tokio = {version = "1", features = ["rt-multi-thread", "macros", "time", "sync"]}
 sha3 = "0"
 serde = {version = "1", features = ["derive"]}
-postcard = {version = "1", features = ["alloc"]}
+postcard = {version = "1", features = ["alloc", "use-std"]}
 hex = "0"
 tracing = "0"
 bytes = "1"

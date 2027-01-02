@@ -183,7 +183,7 @@ pub async fn import_file(
     dropbox_api: &(dyn DropboxApi + Send + Sync),
     download_cache: &dyn FileCache,
 ) -> std::io::Result<ImportFileOutcome> {
-    let file_name = match FileName::try_from(file_name_raw) {
+    let file_name = match FileName::try_from(file_name_raw.to_string()) {
         Ok(success) => success,
         Err(e) => {
             info!("Unsupported file name {}: {e}", file_name_raw);
@@ -270,7 +270,7 @@ impl<'t> DropboxImporter<'t> {
         folder_name_raw: &str,
         into_directory: &Arc<OpenDirectory>,
     ) -> std::io::Result<ImportFolderOutcome> {
-        let folder_name = match FileName::try_from(folder_name_raw) {
+        let folder_name = match FileName::try_from(folder_name_raw.to_string()) {
             Ok(success) => success,
             Err(e) => {
                 info!("Unsupported folder name {}: {e}", folder_name_raw);
